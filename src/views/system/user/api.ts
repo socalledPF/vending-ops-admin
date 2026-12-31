@@ -24,7 +24,9 @@ interface Post {
  * 就能原样拿到。
  */
 const wholeResponse = {
-  transformResponse: (body: string) => {
+  transformResponse: (body: string, _headers: unknown, status?: number) => {
+    // 网关的错误页不是 JSON，交给请求库按状态码提示。
+    if (status !== 200) return body
     const response = JSON.parse(body)
     return { code: response.code, msg: response.msg, data: response }
   }
