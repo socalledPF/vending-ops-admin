@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+  color: #1f2937;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  background: #f5f7fa;
+}
+
+.page-card {
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.page-hint {
+  color: #4b5563;
+}

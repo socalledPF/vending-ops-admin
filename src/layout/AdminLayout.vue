@@ -1,0 +1,101 @@
+<script setup lang="ts">
+import { useRouter } from 'vue-router'
+import {
+  ElAside,
+  ElContainer,
+  ElDropdown,
+  ElDropdownItem,
+  ElDropdownMenu,
+  ElHeader,
+  ElMain
+} from 'element-plus'
+import { APP_TITLE, menu } from '@/router'
+import { useUserStore } from '@/stores/user'
+import SidebarMenu from './SidebarMenu.vue'
+
+const router = useRouter()
+const user = useUserStore()
+
+async function onCommand(command: string) {
+  if (command !== 'logout') return
+  await user.logout()
+  await router.push({ name: 'login' })
+}
+</script>
+
+<template>
+  <ElContainer class="layout">
+    <ElAside width="220px" class="layout__aside">
+      <RouterLink to="/" class="layout__brand">{{ APP_TITLE }}</RouterLink>
+      <nav aria-label="主菜单" class="layout__nav"><SidebarMenu :items="menu" /></nav>
+    </ElAside>
+    <ElContainer>
+      <ElHeader class="layout__header">
+        <h1 class="layout__title">{{ $route.meta.title }}</h1>
+        <ElDropdown trigger="click" @command="onCommand">
+          <button type="button" class="layout__user">{{ user.user?.nickName }}</button>
+          <template #dropdown>
+            <ElDropdownMenu>
+              <ElDropdownItem command="logout">退出登录</ElDropdownItem>
+            </ElDropdownMenu>
+          </template>
+        </ElDropdown>
+      </ElHeader>
+      <ElMain>
+        <RouterView :key="$route.path" />
+      </ElMain>
+    </ElContainer>
+  </ElContainer>
+</template>
+
+<style scoped>
+.layout {
+  min-height: 100vh;
+}
+
+.layout__aside {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+}
+
+.layout__brand {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 20px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #f0f1f4;
+}
+
+.layout__nav {
+  padding: 8px 12px;
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.layout__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.layout__user {
+  padding: 6px 8px;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+</style>
