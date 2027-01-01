@@ -28,7 +28,7 @@ async function showOnly(page: Page, tag: string, total: number) {
   await page.goto(PATH)
   await page.getByLabel('柜机编号', { exact: true }).fill(tag)
   await search(page, PATH)
-  await expect(page.locator('.el-pagination__total')).toContainText(String(total))
+  await expect(page.locator('.el-pagination__total')).toHaveText(new RegExp(`^共 ${total} 条$`))
   return codes(page)
 }
 

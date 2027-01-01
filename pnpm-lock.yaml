@@ -11,6 +11,12 @@ importers:
       '@hotshoe/adapter-ruoyi':
         specifier: 0.2.0
         version: 0.2.0(axios@1.23.0(debug@4.4.3))
+      '@hotshoe/charts':
+        specifier: 0.2.0
+        version: 0.2.0(echarts@6.1.0)(vue@3.5.48(typescript@5.9.2))
+      '@hotshoe/charts-core':
+        specifier: 0.2.0
+        version: 0.2.0
       '@hotshoe/core':
         specifier: 0.2.0
         version: 0.2.0
@@ -23,18 +29,30 @@ importers:
       '@hotshoe/shared':
         specifier: 0.2.0
         version: 0.2.0
+      '@hotshoe/utils':
+        specifier: 0.2.0
+        version: 0.2.0
       '@hotshoe/vue':
         specifier: 0.2.0
         version: 0.2.0(vue@3.5.48(typescript@5.9.2))
       axios:
         specifier: ^1.7.0
         version: 1.23.0(debug@4.4.3)
+      echarts:
+        specifier: ^6.1.0
+        version: 6.1.0
       element-plus:
         specifier: ^2.9.0
         version: 2.14.10(vue@3.5.48(typescript@5.9.2))
       pinia:
         specifier: ^3.0.0
         version: 3.0.0(typescript@5.9.2)(vue@3.5.48(typescript@5.9.2))
+      quill:
+        specifier: ^2.0.3
+        version: 2.0.3
+      swagger-ui-dist:
+        specifier: ^5.36.0
+        version: 5.36.0
       vue:
         specifier: ^3.5.0
         version: 3.5.48(typescript@5.9.2)
@@ -110,6 +128,17 @@ packages:
   '@hotshoe/adapter-ruoyi@0.2.0':
     resolution: {integrity: sha512-3fnc/HuPXd18dE3tGJShpXoN3tflN0i3U8dkHH6e2BkYpE4EBdW+76GNFG/p6TZIyxvauu5cVPqVo6RlqPRiXg==}
     engines: {node: '>=22.12'}
+
+  '@hotshoe/charts-core@0.2.0':
+    resolution: {integrity: sha512-MgdDzeYuCLSg4bqfBv6ybjc1h9zZjMD391rTokXTBUm6tzI146kLKl6pTMh+8/mQB636F88baRnQ8+NFZr4UzA==}
+    engines: {node: '>=22.12'}
+
+  '@hotshoe/charts@0.2.0':
+    resolution: {integrity: sha512-bfGdhIAws90rGlXo2XMswfmZz1G2vkJmjGF5ZnqKUtIfb9LwjyjzcF2POWbn9YXpMOqpPBGRTotXZ9SciGxxWA==}
+    engines: {node: '>=22.12'}
+    peerDependencies:
+      echarts: ^6.0.0
+      vue: ^3.5.0
 
   '@hotshoe/core@0.2.0':
     resolution: {integrity: sha512-ku7l0oQIfC4vt4PBLNtCmTDEDQkl/4Tg+Og0GQARRsFWFSHpMiOGYTGqtkCrTrFcYlU3FjxPOv3XES/5MOqtlQ==}
@@ -260,6 +289,9 @@ packages:
 
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
+
+  '@scarf/scarf@1.4.0':
+    resolution: {integrity: sha512-xxeapPiUXdZAE3che6f3xogoJPeZgig6omHEy1rIY5WVsB3H2BHNnZH+gHG6x91SCWyQCzWGsuL2Hh3ClO5/qQ==}
 
   '@sxzz/popperjs-es@2.11.8':
     resolution: {integrity: sha512-wOwESXvvED3S8xBmcPWHs2dUuzrE4XiZeFu7e1hROIJkm02a49N120pmOXxY33sBb6hArItm5W5tcg1cBtV+HQ==}
@@ -433,6 +465,9 @@ packages:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
 
+  echarts@6.1.0:
+    resolution: {integrity: sha512-q0yaFPggC9FUdsWH4blavRWFmxdrIodbkoKNAjJudAI6CA9gNPxHtV2RcZNEepZVlk4yvBYkOkbk6HIVpIyHZA==}
+
   element-plus@2.14.10:
     resolution: {integrity: sha512-L1a9UR+xlIWt0jnybHZhRAwT3aH8CXl3bl4GjIB0N4UmjZ6oTiQg65XkdnH2TRNAbjShK+gyoQAVqW4/oRikHA==}
     peerDependencies:
@@ -460,6 +495,12 @@ packages:
 
   estree-walker@2.0.2:
     resolution: {integrity: sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w==}
+
+  eventemitter3@5.0.4:
+    resolution: {integrity: sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==}
+
+  fast-diff@1.3.0:
+    resolution: {integrity: sha512-VxPP4NqbUjj6MaAOafWeUn2cXWLcCtljklUtZf0Ind4XQ+QPtmA0b18zZy0jIQx+ExRVCR/ZQpBmik5lXshNsw==}
 
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
@@ -610,6 +651,13 @@ packages:
       lodash: '*'
       lodash-es: '*'
 
+  lodash.clonedeep@4.5.0:
+    resolution: {integrity: sha512-H5ZhCF25riFd9uB5UCkVKo61m3S/xZk1x4wA6yp/L3RFP6Z/eHH1ymQcGLo7J3GMPfm0V/7m1tryHuGVxpqEBQ==}
+
+  lodash.isequal@4.5.0:
+    resolution: {integrity: sha512-pDo3lu8Jhfjqls6GkMgpahsF9kCyayhgykjyLMNFTKWrpVdAQtYyB4muAMWozBB4ig/dtWAmsMxLEI8wuz+DYQ==}
+    deprecated: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+
   lodash@4.18.1:
     resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
@@ -654,6 +702,9 @@ packages:
   normalize-wheel-es@1.2.0:
     resolution: {integrity: sha512-Wj7+EJQ8mSuXr2iWfnujrimU35R2W4FAErEyTmJoJ7ucwTn2hOUSsRehMb5RSYkxXGTM7Y9QpvPmp++w5ftoJw==}
 
+  parchment@3.0.0:
+    resolution: {integrity: sha512-HUrJFQ/StvgmXRcQ1ftY6VEZUq3jA2t9ncFN4F84J/vN0/FPpQF+8FKXb3l6fLces6q0uOHj6NJn+2xvZnxO6A==}
+
   path-browserify@1.0.1:
     resolution: {integrity: sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==}
 
@@ -690,6 +741,14 @@ packages:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
+  quill-delta@5.1.0:
+    resolution: {integrity: sha512-X74oCeRI4/p0ucjb5Ma8adTXd9Scumz367kkMK5V/IatcX6A0vlgLgKbzXWy5nZmCGeNJm2oQX0d2Eqj+ZIlCA==}
+    engines: {node: '>= 12.0.0'}
+
+  quill@2.0.3:
+    resolution: {integrity: sha512-xEYQBqfYx/sfb33VJiKnSJp8ehloavImQ2A6564GAbqG55PGw1dAWUn1MUbQB62t0azawUS2CZZhWCjO8gRvTw==}
+    engines: {npm: '>=8.2.3'}
+
   rfdc@1.4.1:
     resolution: {integrity: sha512-q1b3N5QkRUWUl7iyylaaj3kOpIT0N2i9MqIEQXP73GVsN9cw3fdx8X63cEmWhJGi2PPCF23Ijp7ktmd39rawIA==}
 
@@ -710,9 +769,15 @@ packages:
     resolution: {integrity: sha512-QK/H+tosbovdRvIuGqcWn8g3IxPZY7B8ZPowCAmWsV8bPvCk+bGMlZt90C4AxZjnzMO2WBRDacr1+0i1AOy/5g==}
     engines: {node: '>=16'}
 
+  swagger-ui-dist@5.36.0:
+    resolution: {integrity: sha512-Lt6/Kb0gXmLdiabLhvso4VdJP9V7qJWB0zh0gzeXUV3+CMOTzMmvpJRSXN7EAjfwixwmoi9ezDbLHiexC7lA9A==}
+
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
+
+  tslib@2.3.0:
+    resolution: {integrity: sha512-N82ooyxVNm6h1riLCoyS9e3fuJ3AMG2zIZs2Gd1ATcSFjSA23Q0fzjjZeh0jbJvWVDZ0cJT8yaNNaaXHzueNjg==}
 
   typescript@5.9.2:
     resolution: {integrity: sha512-CWBzXQrc/qOkhidw1OzBTQuYRbfyxDXJMVJ1XNwUHGROVmuaeiEm3OslpZ1RV96d7SKKjZKrSJu3+t/xlw3R9A==}
@@ -803,6 +868,9 @@ packages:
       typescript:
         optional: true
 
+  zrender@6.1.0:
+    resolution: {integrity: sha512-oEGMDB6pOP2S6OwRR4PdVv610zrjnA3Bh+JnSG12fYJlBKjtNAoEb5fSUoCOOINlH96I2fU38/A2UpRKs67xYQ==}
+
 snapshots:
 
   '@axe-core/playwright@4.14.1(playwright-core@1.66.1)':
@@ -846,6 +914,22 @@ snapshots:
       '@hotshoe/shared': 0.2.0
     transitivePeerDependencies:
       - axios
+
+  '@hotshoe/charts-core@0.2.0':
+    dependencies:
+      '@hotshoe/shared': 0.2.0
+      '@hotshoe/utils': 0.2.0
+
+  '@hotshoe/charts@0.2.0(echarts@6.1.0)(vue@3.5.48(typescript@5.9.2))':
+    dependencies:
+      '@hotshoe/charts-core': 0.2.0
+      '@hotshoe/core': 0.2.0
+      '@hotshoe/shared': 0.2.0
+      '@hotshoe/theme': 0.2.0
+      '@hotshoe/utils': 0.2.0
+      '@hotshoe/vue': 0.2.0(vue@3.5.48(typescript@5.9.2))
+      echarts: 6.1.0
+      vue: 3.5.48(typescript@5.9.2)
 
   '@hotshoe/core@0.2.0':
     dependencies:
@@ -940,6 +1024,8 @@ snapshots:
     optional: true
 
   '@rolldown/pluginutils@1.1.2': {}
+
+  '@scarf/scarf@1.4.0': {}
 
   '@sxzz/popperjs-es@2.11.8': {}
 
@@ -1141,6 +1227,11 @@ snapshots:
       es-errors: 1.3.0
       gopd: 1.2.0
 
+  echarts@6.1.0:
+    dependencies:
+      tslib: 2.3.0
+      zrender: 6.1.0
+
   element-plus@2.14.10(vue@3.5.48(typescript@5.9.2)):
     dependencies:
       '@ctrl/tinycolor': 4.3.3
@@ -1178,6 +1269,10 @@ snapshots:
       hasown: 2.0.4
 
   estree-walker@2.0.2: {}
+
+  eventemitter3@5.0.4: {}
+
+  fast-diff@1.3.0: {}
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
@@ -1301,6 +1396,10 @@ snapshots:
       lodash: 4.18.1
       lodash-es: 4.18.1
 
+  lodash.clonedeep@4.5.0: {}
+
+  lodash.isequal@4.5.0: {}
+
   lodash@4.18.1: {}
 
   magic-string@0.30.21:
@@ -1330,6 +1429,8 @@ snapshots:
 
   normalize-wheel-es@1.2.0: {}
 
+  parchment@3.0.0: {}
+
   path-browserify@1.0.1: {}
 
   perfect-debounce@1.0.0: {}
@@ -1356,6 +1457,19 @@ snapshots:
       nanoid: 3.3.20
       picocolors: 1.1.1
       source-map-js: 1.3.0
+
+  quill-delta@5.1.0:
+    dependencies:
+      fast-diff: 1.3.0
+      lodash.clonedeep: 4.5.0
+      lodash.isequal: 4.5.0
+
+  quill@2.0.3:
+    dependencies:
+      eventemitter3: 5.0.4
+      lodash-es: 4.18.1
+      parchment: 3.0.0
+      quill-delta: 5.1.0
 
   rfdc@1.4.1: {}
 
@@ -1389,10 +1503,16 @@ snapshots:
     dependencies:
       copy-anything: 4.1.5
 
+  swagger-ui-dist@5.36.0:
+    dependencies:
+      '@scarf/scarf': 1.4.0
+
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
+
+  tslib@2.3.0: {}
 
   typescript@5.9.2: {}
 
@@ -1445,3 +1565,7 @@ snapshots:
       '@vue/shared': 3.5.48
     optionalDependencies:
       typescript: 5.9.2
+
+  zrender@6.1.0:
+    dependencies:
+      tslib: 2.3.0

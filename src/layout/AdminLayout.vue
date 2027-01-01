@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   ElAside,
@@ -15,6 +16,11 @@ import SidebarMenu from './SidebarMenu.vue'
 
 const router = useRouter()
 const user = useUserStore()
+
+// 菜单比屏幕长，直接打开靠后的页面时，把当前的菜单滚到看得见的地方。
+onMounted(() =>
+  document.querySelector('nav a[aria-current="page"]')?.scrollIntoView({ block: 'center' })
+)
 
 async function onCommand(command: string) {
   if (command !== 'logout') return
