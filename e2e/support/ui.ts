@@ -25,11 +25,14 @@ export const confirm = (page: Page) =>
     .getByRole('button', { name: /^(确\s*定|确\s*认)$/ })
     .click()
 
+/** 只在这个下拉框自己的选项里找：上一个可能还在收起，选项也可能相同。 */
 export async function choose(form: Locator, prop: string, option: string) {
-  await field(form, prop).locator('.el-select').click()
+  const select = field(form, prop).locator('.el-select')
+  const options = await select.locator('input[role=combobox]').getAttribute('aria-controls')
+  await select.click()
   await form
     .page()
-    .locator('.el-select__popper:visible')
+    .locator(`[id="${options}"]`)
     .locator('.el-select-dropdown__item, .el-tree-node__content')
     .filter({ hasText: option })
     .first()

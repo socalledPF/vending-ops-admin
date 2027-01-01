@@ -48,11 +48,11 @@ async function save() {
   <div ref="root">
     <ElTabs v-model="tab">
       <ElTabPane label="基本信息" name="basic">
-        <HsProForm :form="basic" :columns="2" />
+        <HsProForm :form="basic" :columns="2" :label-width="110" />
       </ElTabPane>
       <ElTabPane label="字段" name="columns"><ColumnTable :columns="columns" /></ElTabPane>
       <ElTabPane label="生成信息" name="generate">
-        <HsProForm :form="generate" :columns="2" />
+        <HsProForm :form="generate" :columns="2" :label-width="110" />
       </ElTabPane>
     </ElTabs>
     <div class="table-form__footer">
