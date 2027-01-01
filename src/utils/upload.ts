@@ -1,0 +1,29 @@
+import { ref } from 'vue'
+import type { FieldRule, UploadItem, UploadRequest } from '@hotshoe/shared'
+import { fileUrl } from './file'
+
+const running = ref(0)
+
+export const trackUploads =
+  (upload: UploadRequest): UploadRequest =>
+  async (file, context) => {
+    running.value++
+    try {
+      return await upload(file, context)
+    } finally {
+      running.value--
+    }
+  }
+
+/** 文件没传完就提交，表单里还没有它，会被悄悄漏掉。 */
+export const uploadsFinished = <M>(): FieldRule<M> => ({
+  validator: () => running.value === 0 || '文件还在上传，请稍候再提交'
+})
+
+/** 后端只存一个路径，上传字段的值是文件列表；`id` 里放原来的路径，提交时取回来。 */
+export const toUploadItems = (path: unknown): UploadItem[] =>
+  typeof path === 'string' && path
+    ? [{ name: path.split('/').pop()!, url: fileUrl(path), id: path }]
+    : []
+
+export const uploadedPath = (items: unknown) => String((items as UploadItem[])?.[0]?.id ?? '')
