@@ -1,3 +1,4 @@
+import { ruoyiDateRange } from '@hotshoe/adapter-ruoyi'
 import { defineSchema } from '@hotshoe/core'
 import type { NumberRangeValue } from '@/components/NumberRange.vue'
 
@@ -19,7 +20,6 @@ export interface Photo {
   reviewer?: string | null
   reviewTime?: string | null
   /** 以下只用于查询。 */
-  shotTimeRange?: string[]
   fillRateRange?: NumberRangeValue
   confidenceRange?: NumberRangeValue
 }
@@ -43,18 +43,12 @@ export const photoSchema = defineSchema<Photo>([
     dict: REVIEW_STATUS,
     query: { defaultValue: PENDING }
   },
-  { prop: 'shotTime', label: '拍摄时间' },
   {
-    prop: 'shotTimeRange',
-    label: '拍摄日期',
-    valueType: 'dateRange',
-    query: true,
-    detail: false,
-    // 后端按时间比较，结束日期要包含当天。
-    transform: (value) => {
-      if (!value) return {}
-      const [begin, end] = value as string[]
-      return { params: { beginShotTime: begin, endShotTime: `${end} 23:59:59` } }
+    prop: 'shotTime',
+    label: '拍摄时间',
+    query: {
+      valueType: 'dateRange',
+      transform: ruoyiDateRange('beginShotTime', 'endShotTime')
     }
   },
   { prop: 'productCount', label: '识别商品数' },
@@ -74,7 +68,11 @@ export const photoSchema = defineSchema<Photo>([
     detail: false,
     transform: percentRange('Confidence')
   },
-  { prop: 'rejectReason', label: '驳回原因' },
+  {
+    prop: 'rejectReason',
+    label: '驳回原因',
+    visible: ({ reviewStatus }) => reviewStatus === REJECTED
+  },
   { prop: 'reviewer', label: '审核人' },
   { prop: 'reviewTime', label: '审核时间' }
 ])

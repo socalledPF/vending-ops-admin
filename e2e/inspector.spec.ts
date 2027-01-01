@@ -104,7 +104,13 @@ test('create an inspector with a photo', async ({ page, api, tag, cleanup }) => 
   const thumbnail = rowOf(page, tag).locator('img')
   await isLoaded(thumbnail)
   await thumbnail.click()
-  await isLoaded(page.locator('.el-image-viewer__img'))
+  const zoom = page.locator('.el-image-viewer__img')
+  await isLoaded(zoom)
+  await page.keyboard.press('Escape')
+  await expect(zoom).toBeHidden()
+
+  await rowOf(page, tag).getByRole('button', { name: '查看' }).click()
+  await isLoaded((await dialogOf(page, '巡检员详情')).locator('.hs-upload__thumb'))
 })
 
 test('replace and remove the photo', async ({ page, api, tag, cleanup }) => {
@@ -121,18 +127,18 @@ test('replace and remove the photo', async ({ page, api, tag, cleanup }) => {
   }
 
   let dialog = await edit()
-  await attach(dialog, picture('second.png'))
-  await expect(page.locator('.el-message')).toHaveCount(1)
-  await expect(uploads(dialog)).toHaveCount(1)
-  await field(dialog, 'photoImage').getByRole('button', { name: /删除/ }).click()
-
   await page.route('**/common/upload', (route) =>
     route.fulfill({ json: { code: 500, msg: '上传失败' } })
   )
   await attach(dialog, picture('new.png'))
+  // 新照片传成功之前，原来的一直在；失败的没处理就不能提交。
   await expect(dialog.locator('.hs-upload__item.is-error')).toHaveCount(1)
+  await expect(done(dialog)).toHaveCount(1)
+  await dialog.getByRole('button', { name: '提交' }).click()
+  await expect(field(dialog, 'photoImage')).toContainText('有文件上传失败')
   await page.unroute('**/common/upload')
   await dialog.getByRole('button', { name: '重试' }).click()
+  await expect(uploads(dialog)).toHaveCount(1)
   await expect(done(dialog)).toHaveCount(1)
   await expectAccessible(page)
   await save(dialog)

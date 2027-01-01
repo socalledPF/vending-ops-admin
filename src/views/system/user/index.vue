@@ -3,15 +3,13 @@ import { computed, ref, watch } from 'vue'
 import {
   HsButton,
   HsCrudPage,
-  HsModalForm,
   HsStatusSwitch,
   type CrudApi,
+  type CrudPageInstance,
   type CrudPermissions,
-  type FormController,
-  type TableController
+  type CrudRowAction
 } from '@hotshoe/vue'
 import { kit } from '@/hotshoe'
-import { useRowActions } from '@/composables/useRowActions'
 import { changeUserStatus, userApi } from './api'
 import AssignRoles from './AssignRoles.vue'
 import DeptTree from './DeptTree.vue'
@@ -20,11 +18,16 @@ import { userSchema, type User } from './schema'
 
 const permissions: CrudPermissions = {
   create: 'system:user:add',
+  update: 'system:user:edit',
+  remove: 'system:user:remove',
   export: 'system:user:export',
   import: 'system:user:import'
 }
 
-const page = ref<{ query: FormController; table: TableController<User> }>()
+/** 后端不允许修改和删除超级管理员。 */
+const rowActions = (row: User, action: CrudRowAction) => action === 'view' || !row.admin
+
+const page = ref<CrudPageInstance<User>>()
 const roles = ref<InstanceType<typeof AssignRoles>>()
 const password = ref<InstanceType<typeof ResetPassword>>()
 
@@ -33,11 +36,9 @@ const deptId = ref<number>()
 const api: CrudApi<User> = {
   ...userApi,
   list: (params, context) => userApi.list({ ...params, deptId: deptId.value }, context),
-  export: (params) => userApi.export({ ...params, deptId: deptId.value }),
-  update: undefined,
-  remove: undefined
+  export: (params) => userApi.export({ ...params, deptId: deptId.value })
 }
-watch(deptId, () => page.value?.table.search())
+watch(deptId, () => page.value?.table?.search())
 // “重置”连同部门一起清空；同步执行，赶在重置触发的查询之前。
 watch(
   () => page.value?.query.generation,
@@ -45,17 +46,8 @@ watch(
   { flush: 'sync' }
 )
 
-const { form, dialog, edit, save, remove } = useRowActions<User>({
-  schema: userSchema,
-  api: userApi,
-  entity: '用户',
-  nameOf: (row) => row.userName,
-  reload: () => page.value?.table.refresh()
-})
-
 const can = computed(() => ({
   edit: kit.can('system:user:edit'),
-  remove: kit.can('system:user:remove'),
   resetPassword: kit.can('system:user:resetPwd')
 }))
 </script>
@@ -71,21 +63,11 @@ const can = computed(() => ({
       row-key="userId"
       title-prop="userName"
       :permissions="permissions"
-      :selectable="can.remove"
+      :row-actions="rowActions"
       :actions-width="300"
       :import-options="{ title: '导入用户', updateLabel: '更新已有用户' }"
       storage-key="system-user"
     >
-      <template #toolbar="{ selected }">
-        <HsButton
-          v-if="can.remove"
-          type="danger"
-          :disabled="!selected.length"
-          @click="remove(selected)"
-        >
-          批量删除
-        </HsButton>
-      </template>
       <template #cell-status="{ row, update }">
         <HsStatusSwitch
           :model-value="row.status"
@@ -101,18 +83,6 @@ const can = computed(() => ({
       </template>
       <template #actions="{ row }">
         <template v-if="!row.admin">
-          <HsButton v-if="can.edit" variant="text" type="primary" size="small" @click="edit(row)">
-            修改
-          </HsButton>
-          <HsButton
-            v-if="can.remove"
-            variant="text"
-            type="danger"
-            size="small"
-            @click="remove([row])"
-          >
-            删除
-          </HsButton>
           <HsButton
             v-if="can.resetPassword"
             variant="text"
@@ -135,14 +105,6 @@ const can = computed(() => ({
       </template>
     </HsCrudPage>
 
-    <HsModalForm
-      v-model:open="dialog.open"
-      title="修改用户"
-      :form="form"
-      :submit="save"
-      :columns="2"
-      :width="720"
-    />
     <ResetPassword ref="password" />
     <AssignRoles ref="roles" />
   </div>

@@ -1,6 +1,6 @@
 // 由 @hotshoe/codegen 从 OpenAPI 的 Inspector 生成，再按业务修改。
 import { defineSchema } from '@hotshoe/core'
-import { toUploadItems, uploadedPath, uploadsFinished } from '@/utils/upload'
+import { files } from '@/utils/file'
 import { areaOptions } from '../areas'
 
 export interface Inspector {
@@ -22,13 +22,11 @@ export const inspectorSchema = defineSchema<Inspector>([
     label: '照片',
     valueType: 'upload',
     fieldProps: { accept: '.jpg,.jpeg,.png', maxSize: 5, maxCount: 1, listType: 'picture' },
-    rules: [uploadsFinished()],
-    parse: ({ photoImage }) => toUploadItems(photoImage),
-    transform: (value) => ({ photoImage: uploadedPath(value) }),
+    parse: ({ photoImage }) => files.toItems(photoImage),
+    transform: (value) => ({ photoImage: files.toPaths(value) }),
     table: { width: 70 },
     form: { span: 2, order: 1, tooltip: 'JPG 或 PNG，不超过 5 MB' },
-    // 只读的上传字段只显示文件名，看照片在列表里点开。
-    detail: false
+    detail: { span: 2 }
   },
   {
     prop: 'inspectorCode',

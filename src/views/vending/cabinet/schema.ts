@@ -15,8 +15,6 @@ export interface Cabinet {
   contactPhone?: string
   validFrom?: string
   validUntil?: string
-  /** 只用于查询，见 schema 里的说明。 */
-  validUntilRange?: string[]
   status?: string
   createTime?: string
   remark?: string
@@ -103,18 +101,11 @@ export const cabinetSchema = defineSchema<Cabinet>([
           !validFrom || String(value) >= validFrom || '不能早于合同开始日期'
       }
     ],
-    table: { width: 200 }
-  },
-  // 0.1.x 的 transform 对表单和查询同时生效，直接写在 validUntil 上会改坏提交的日期，
-  // 所以单独放一个只用于查询的字段。
-  {
-    prop: 'validUntilRange',
-    label: '合同到期',
-    form: false,
-    table: false,
-    detail: false,
-    query: { valueType: 'dateRange' },
-    transform: ruoyiDateRange('beginValidUntil', 'endValidUntil')
+    table: { width: 200 },
+    query: {
+      valueType: 'dateRange',
+      transform: ruoyiDateRange('beginValidUntil', 'endValidUntil')
+    }
   },
   { prop: 'contactName', label: '场地联系人', rules: [{ max: 32 }], table: false },
   { prop: 'contactPhone', label: '联系电话', rules: [{ format: 'mobile' }], table: false },

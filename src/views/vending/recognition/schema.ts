@@ -33,19 +33,19 @@ interface Limits {
   precision?: number
   step?: number
   tooltip?: string
-  validator?: NonNullable<Field['rules']>[number]['validator']
+  rule?: NonNullable<Field['rules']>[number]
 }
 
 /** 后端不检查取值范围，超出的数会存坏或者报错，所以每个参数都限定上下限。 */
 const number = (
   prop: Field['prop'],
   label: string,
-  { min, max, precision = 0, step = 1, tooltip, validator }: Limits
+  { min, max, precision = 0, step = 1, tooltip, rule }: Limits
 ): Field => ({
   prop,
   label,
   valueType: 'number',
-  rules: validator ? [{ required: true }, { validator }] : [{ required: true }],
+  rules: rule ? [{ required: true }, rule] : [{ required: true }],
   fieldProps: { min, max, precision, step },
   form: { tooltip }
 })
@@ -80,7 +80,11 @@ export const groups: { title: string; fields: Field[] }[] = [
         min: 0,
         max: 255,
         step: 5,
-        validator: (value, { brightnessMin }) => Number(value) > brightnessMin || '必须大于亮度下限'
+        rule: {
+          validator: (value, { brightnessMin }) =>
+            Number(value) > brightnessMin || '必须大于亮度下限',
+          revalidateOn: ['brightnessMin']
+        }
       }),
       number('blurThreshold', '清晰度阈值', {
         min: 0,
@@ -102,7 +106,11 @@ export const groups: { title: string; fields: Field[] }[] = [
         precision: 2,
         step: 5,
         tooltip: '告警比预警严重，所以要比预警低',
-        validator: (value, { fillWarnRate }) => Number(value) < fillWarnRate || '必须低于预警满陈率'
+        rule: {
+          validator: (value, { fillWarnRate }) =>
+            Number(value) < fillWarnRate || '必须低于预警满陈率',
+          revalidateOn: ['fillWarnRate']
+        }
       }),
       number('misplaceTolerance', '允许错放数', { min: 0, max: 100 }),
       number('reviewBelow', '转人工审核置信度（%）', {
@@ -126,9 +134,3 @@ export const groups: { title: string; fields: Field[] }[] = [
 ]
 
 export const recognitionSchema = defineSchema<Recognition>(groups.flatMap(({ fields }) => fields))
-
-/** 左边的参数改动后，右边那个的校验结果可能变化。 */
-export const comparedWith = {
-  brightnessMin: 'brightnessMax',
-  fillWarnRate: 'fillAlertRate'
-} as const

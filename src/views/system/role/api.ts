@@ -8,7 +8,7 @@ import type { Role } from './schema'
 
 export const roleApi = {
   list: (params, { signal }) => request.get('/system/role/list', { params, signal }),
-  detail: masked(async ({ roleId }) => {
+  detail: async ({ roleId }) => {
     const [role, tree] = await Promise.all([
       request.get<Role>(`/system/role/${roleId}`),
       request.get<{ checkedKeys: number[]; menus: TreeNode[] }>(
@@ -18,13 +18,11 @@ export const roleApi = {
     const { checkedKeys, menus } = tree
     const menuIds = role.menuCheckStrictly ? withAncestors(checkedKeys, menus) : checkedKeys
     return { ...role, menuIds }
-  }),
+  },
   // deptCheckStrictly 在后端是基本类型，不传会存成 false。
   create: (payload) => request.post('/system/role', { deptCheckStrictly: true, ...payload }),
   update: (payload) => request.put('/system/role', payload),
-  remove: masked((rows) =>
-    request.delete(`/system/role/${rows.map((row) => row.roleId).join(',')}`)
-  ),
+  remove: (rows) => request.delete(`/system/role/${rows.map((row) => row.roleId).join(',')}`),
   export: ruoyiExport(request, '/system/role/export', {
     fileName: '角色.xlsx'
   })

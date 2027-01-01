@@ -59,14 +59,14 @@ test('create and edit a user', async ({ page, api, tag, cleanup }) => {
 
   await queryForm(page).getByLabel('用户账号').fill(tag)
   await search(page, PATH)
-  await rowOf(page, tag).getByRole('button', { name: '修改' }).click()
-  const edit = await dialogOf(page, '修改用户')
+  await rowOf(page, tag).getByRole('button', { name: '编辑' }).click()
+  const edit = await dialogOf(page, '编辑用户')
   await expect(edit.getByLabel('用户账号')).toBeDisabled()
   await expect(edit.getByLabel('用户密码')).toHaveCount(0)
   await expectAccessible(page)
   await edit.getByLabel('用户昵称').fill('改过昵称')
   await edit.getByRole('button', { name: '提交' }).click()
-  await expectToast(page, '修改用户成功')
+  await expectToast(page, '修改成功')
   // 后端按提交的内容整体替换岗位和角色，漏带就会被清空。
   saved.data.nickName = '改过昵称'
   expect(await api.call('GET', `${PATH}/${userId}`)).toMatchObject(saved)

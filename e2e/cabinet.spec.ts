@@ -57,9 +57,7 @@ test('create a cabinet', async ({ page, api, tag, cleanup }) => {
 
   const until = daysFromNow(10)
   await fillDate(dialog, 'validUntil', until)
-  const request = page.waitForRequest((r) => r.method() === 'POST' && r.url().endsWith(PATH))
   await submit.click()
-  expect(Object.keys((await request).postDataJSON())).not.toContain('validUntilRange')
   await expectToast(page, '新增成功')
 
   await queryForm(page).getByLabel('柜机编号').fill(tag)
@@ -120,7 +118,7 @@ test('search by contract date and area', async ({ page }) => {
   await page.goto(PATH)
   const query = queryForm(page)
   await page.getByRole('button', { name: '展开' }).click()
-  await fillDate(query, 'validUntilRange', '2026-12-01', '2027-06-30')
+  await fillDate(query, 'validUntil', '2026-12-01', '2027-06-30')
   await choose(query, 'areaName', '南区')
   const found = await search(page, PATH)
   expect(found.query.get('params[beginValidUntil]')).toBe('2026-12-01')

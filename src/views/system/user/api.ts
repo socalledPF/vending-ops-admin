@@ -1,6 +1,11 @@
 import type { FieldOption } from '@hotshoe/shared'
 import type { CrudApi } from '@hotshoe/vue'
-import { ruoyiExport, ruoyiImport, ruoyiImportTemplate } from '@hotshoe/adapter-ruoyi'
+import {
+  ruoyiExport,
+  ruoyiImport,
+  ruoyiImportTemplate,
+  ruoyiWholeResponse
+} from '@hotshoe/adapter-ruoyi'
 import { request } from '@/hotshoe'
 import { masked } from '@/utils/masked'
 import { toTreeOptions, type TreeNode } from '@/utils/tree'
@@ -20,35 +25,20 @@ interface Post {
   status: string
 }
 
-/**
- * 用户详情把 postIds、roleIds 放在 data 之外，而请求库只返回 data。把整个响应放进 data，
- * 就能原样拿到。
- */
-const wholeResponse = {
-  transformResponse: (body: string, _headers: unknown, status?: number) => {
-    // 网关的错误页不是 JSON，交给请求库按状态码提示。
-    if (status !== 200) return body
-    const response = JSON.parse(body)
-    return { code: response.code, msg: response.msg, data: response }
-  }
-}
-
 export const userApi = {
   list: (params, { signal }) => request.get('/system/user/list', { params, signal }),
-  // 保存时后端会先清空用户的角色和岗位再写入，所以编辑必须带上现有的。
-  detail: masked(async ({ userId }) => {
+  // 保存时后端会先清空用户的角色和岗位再写入，所以编辑必须带上现有的；它们放在 data 之外。
+  detail: async ({ userId }) => {
     const { data, postIds, roleIds } = await request.get<{
       data: User
       postIds: number[]
       roleIds: number[]
-    }>(`/system/user/${userId}`, wholeResponse)
+    }>(`/system/user/${userId}`, ruoyiWholeResponse)
     return { ...data, postIds, roleIds }
-  }),
+  },
   create: (payload) => request.post('/system/user', payload),
   update: (payload) => request.put('/system/user', payload),
-  remove: masked((rows) =>
-    request.delete(`/system/user/${rows.map((row) => row.userId).join(',')}`)
-  ),
+  remove: (rows) => request.delete(`/system/user/${rows.map((row) => row.userId).join(',')}`),
   export: ruoyiExport(request, '/system/user/export', {
     fileName: '用户.xlsx'
   }),

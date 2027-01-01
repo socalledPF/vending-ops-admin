@@ -60,7 +60,7 @@ test('search photos by rates and days', async ({ page, tag, cleanup }) => {
   await expect(field('置信度下限')).toHaveValue('')
   await field('柜机编号').fill(tag)
   // 结束日期当天的照片也要包含在内。
-  await fillDate(page.locator('form').first(), 'shotTimeRange', '2020-01-02', '2020-01-02')
+  await fillDate(page.locator('form').first(), 'shotTime', '2020-01-02', '2020-01-02')
   expect((await search(page, PATH)).total).toBe(2)
   await expectAccessible(page)
 
@@ -82,6 +82,7 @@ test('review photos one by one', async ({ page, api, tag, cleanup }) => {
 
   await cards(page).first().getByRole('button').click()
   await shows(0)
+  await expect(drawer.getByText('驳回原因')).toHaveCount(0)
   await button('下一张').click()
   await shows(1)
   await button('上一张').click()
@@ -108,6 +109,11 @@ test('review photos one by one', async ({ page, api, tag, cleanup }) => {
   await reasons.getByRole('textbox').fill('有人挡住了柜门')
   await reject.click()
   await expect(reasons).toBeHidden()
+  await shows(2)
+  await button('上一张').click()
+  await shows(1)
+  await expect(drawer.getByText('有人挡住了柜门')).toBeVisible()
+  await button('下一张').click()
   await shows(2)
 
   const saved = async (index: number) =>

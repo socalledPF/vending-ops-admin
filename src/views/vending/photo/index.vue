@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ElCheckbox, ElEmpty, ElPagination, vLoading } from 'element-plus'
+import { ElCheckbox, ElEmpty, vLoading } from 'element-plus'
+import { HsPagination } from '@hotshoe/element-plus'
 import {
   HsButton,
   HsQueryForm,
@@ -117,15 +118,7 @@ async function approveSelected() {
       </ElEmpty>
     </div>
 
-    <ElPagination
-      class="photo-page__pagination"
-      background
-      layout="total, prev, pager, next, jumper"
-      :total="table.total"
-      :current-page="table.pageNum"
-      :page-size="table.pageSize"
-      @update:current-page="table.setPage($event)"
-    />
+    <HsPagination :table="table" :page-sizes="[]" />
 
     <PhotoViewer
       v-model:open="viewing"
@@ -163,9 +156,5 @@ async function approveSelected() {
 
 .photo-page__empty {
   grid-column: 1 / -1;
-}
-
-.photo-page__pagination {
-  justify-content: flex-end;
 }
 </style>

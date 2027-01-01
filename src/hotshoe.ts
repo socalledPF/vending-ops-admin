@@ -10,8 +10,7 @@ import { elementPlusAdapter } from '@hotshoe/element-plus'
 import { createHotshoe } from '@hotshoe/vue'
 import { useUserStore } from '@/stores/user'
 import { getToken } from '@/utils/auth'
-import { API_BASE, fileUrl } from '@/utils/file'
-import { trackUploads } from '@/utils/upload'
+import { API_BASE, files } from '@/utils/file'
 
 // Several requests usually fail together when a session expires; ask once, and without holding
 // the failed requests until the user answers.
@@ -45,25 +44,11 @@ export const request = createRequest({
   })
 })
 
-const upload = ruoyiUploader(
-  // 网络慢时传一张照片要几十秒，不能用普通接口的超时时间。
-  {
-    ...request,
-    post: (url, data, config) => request.post(url, data, { ...config, timeout: 120_000 })
-  },
-  {
-    // 响应里的 url 是后端自己拼的地址，经过代理就打不开；fileName 才是要保存的路径。
-    mapResponse: (response, file) => {
-      const { fileName } = response as { fileName: string }
-      return { name: file.name, url: fileUrl(fileName), id: fileName }
-    }
-  }
-)
-
 export const kit = createHotshoe({
   adapter: elementPlusAdapter(),
   dict: ruoyiDictLoader(request),
-  upload: trackUploads(upload),
+  // 网络慢时传一张照片要几十秒，不能用普通接口的超时时间。
+  upload: ruoyiUploader(request, { timeout: 120_000, mapResponse: files.mapResponse }),
   permission: ruoyiPermission({
     permissions: () => useUserStore().permissions,
     roles: () => useUserStore().roles

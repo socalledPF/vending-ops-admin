@@ -11,12 +11,12 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@hotshoe/adapter-ruoyi": "0.1.2",
-    "@hotshoe/core": "0.1.2",
-    "@hotshoe/element-plus": "0.1.2",
-    "@hotshoe/request": "0.1.2",
-    "@hotshoe/shared": "0.1.2",
-    "@hotshoe/vue": "0.1.2",
+    "@hotshoe/adapter-ruoyi": "0.2.0",
+    "@hotshoe/core": "0.2.0",
+    "@hotshoe/element-plus": "0.2.0",
+    "@hotshoe/request": "0.2.0",
+    "@hotshoe/shared": "0.2.0",
+    "@hotshoe/vue": "0.2.0",
     "axios": "^1.7.0",
     "element-plus": "^2.9.0",
     "pinia": "^3.0.0",

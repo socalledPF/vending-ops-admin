@@ -24,7 +24,8 @@ const permissions: CrudPermissions = {
     :permissions="permissions"
     :import-options="{
       title: '导入售货柜',
-      updateLabel: '覆盖已有柜机'
+      updateLabel: '覆盖已有柜机',
+      tooltip: '覆盖时，表格里留空的文字列会清空原来的内容'
     }"
     storage-key="vending-cabinet"
   >

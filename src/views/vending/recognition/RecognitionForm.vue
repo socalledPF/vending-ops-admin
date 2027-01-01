@@ -1,9 +1,15 @@
 <script setup lang="ts">
-import { nextTick, ref, watch, watchEffect } from 'vue'
-import { HsButton, HsProForm, useForm, useHotshoe } from '@hotshoe/vue'
-import { formSection } from '@/utils/formSection'
+import { ref, watchEffect } from 'vue'
+import {
+  focusFirstError,
+  formSection,
+  HsButton,
+  HsProForm,
+  useForm,
+  useHotshoe
+} from '@hotshoe/vue'
 import { loadRecognition, updateRecognition } from './api'
-import { comparedWith, groups, recognitionSchema, type Recognition } from './schema'
+import { groups, recognitionSchema, type Recognition } from './schema'
 
 const props = defineProps<{ record: Recognition; readonly: boolean }>()
 /** 有没保存的修改。 */
@@ -22,14 +28,6 @@ const sections = groups.map(({ title, fields }) => ({
 
 watchEffect(() => (dirty.value = form.dirty))
 
-// 表单只在字段自己变化时重新校验；互相比较的两个参数，改了一边要把另一边的错误也更新。
-for (const [prop, other] of Object.entries(comparedWith)) {
-  watch(
-    () => form.model[prop as keyof Recognition],
-    () => form.errors[other] && form.validateField(other)
-  )
-}
-
 async function save() {
   const saved = await form
     .submit(async (payload) => {
@@ -40,9 +38,7 @@ async function save() {
     })
     // 请求层已经提示；修改留在表单里，可以再次保存。
     .catch(() => true)
-  if (saved) return
-  await nextTick()
-  root.value?.querySelector<HTMLElement>('.is-error input, .is-error textarea')?.focus()
+  if (!saved) await focusFirstError(form, root.value)
 }
 </script>
 

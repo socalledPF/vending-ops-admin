@@ -42,12 +42,10 @@ export async function fillDate(form: Locator, prop: string, ...dates: string[]) 
   await inputs.nth(dates.length - 1).press('Enter')
 }
 
-/** 导入窗口只收一个文件，已有的要先删掉。 */
+/** 导入窗口只收一个文件，再选一个就替换掉原来的。 */
 export async function pickImport(dialog: Locator, file: ReturnType<typeof spreadsheet>) {
-  const picked = dialog.locator('.hs-upload__item')
-  if (await picked.count()) await picked.getByRole('button', { name: /^删除/ }).click()
   await dialog.locator('input[type=file]').setInputFiles(file)
-  await expect(picked).toHaveCount(1)
+  await expect(dialog.locator('.hs-upload__item')).toHaveCount(1)
 }
 
 /** 执行操作并等到列表重新加载，返回这次请求的参数和结果。 */

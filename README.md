@@ -28,6 +28,6 @@ E2E_SERVER_DIR=../vending-ops-server pnpm test:e2e
 ## 对接 RuoYi 的几个坑
 
 - **修改用户会先清空角色和岗位**再按提交内容写回，所以编辑前必须取详情。
-- **用户详情的 `postIds`、`roleIds` 在 `data` 之外**，见 `views/system/user/api.ts` 的 `wholeResponse`。
+- **用户详情的 `postIds`、`roleIds` 在 `data` 之外**，请求库默认只返回 `data`，要加上 `ruoyiWholeResponse`，见 `views/system/user/api.ts`。
 - **父子联动时，后端返回的已选菜单不含上级**，保存前要补上，否则整个目录会从侧栏消失，见 `utils/tree.ts`。
 - **角色的两个联动标记不传会存成 `false`**，启停用时也要带上。

@@ -21,17 +21,3 @@ body {
 .page-hint {
   color: #4b5563;
 }
-
-/* @hotshoe/element-plus 0.1.x 的上传字段：图片列表纵向排列时，进度条的 120px 变成了高度；提示文字挤在图片旁边。 */
-.hs-upload {
-  width: 100%;
-}
-
-.hs-upload--picture .hs-upload__progress {
-  flex: none;
-  width: 96px;
-}
-
-.hs-upload--picture .el-button + .el-button {
-  margin-left: 0;
-}

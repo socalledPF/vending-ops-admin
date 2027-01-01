@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ElDrawer, ElImage } from 'element-plus'
 import { HsButton, HsDescriptions } from '@hotshoe/vue'
-import { fileUrl } from '@/utils/file'
+import { files } from '@/utils/file'
 import { photoSchema, type Photo } from './schema'
 import { isPending } from './useReview'
 
@@ -28,14 +28,14 @@ const open = defineModel<boolean>('open', { required: true })
       <ElImage
         :key="props.photo.photoId"
         class="photo-viewer__image"
-        :src="fileUrl(props.photo.shelfImage)"
-        :preview-src-list="[fileUrl(props.photo.shelfImage)]"
+        :src="files.url(props.photo.shelfImage)"
+        :preview-src-list="[files.url(props.photo.shelfImage)]"
         :alt="`${props.photo.cabinetCode} 的陈列照片，点击放大`"
         fit="contain"
         preview-teleported
       />
       <HsDescriptions :schema="photoSchema" :data="props.photo" :columns="1" :label-width="96" />
-      <img v-if="props.next" :src="fileUrl(props.next.shelfImage)" alt="" hidden />
+      <img v-if="props.next" :src="files.url(props.next.shelfImage)" alt="" hidden />
     </div>
     <template #footer>
       <div class="photo-viewer__footer">

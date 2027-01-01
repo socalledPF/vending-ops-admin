@@ -56,8 +56,8 @@ test('create and edit a role', async ({ page, api, tag, cleanup }) => {
   const [{ roleId }] = await find(api, tag)
   const request = page.waitForRequest((r) => r.method() === 'PUT' && r.url().endsWith(PATH))
   const before = await menusOf(api, roleId)
-  await rowOf(page, tag).getByRole('button', { name: '修改' }).click()
-  const edit = await dialogOf(page, '修改角色')
+  await rowOf(page, tag).getByRole('button', { name: '编辑' }).click()
+  const edit = await dialogOf(page, '编辑角色')
   await edit.getByRole('button', { name: '全部展开' }).click()
   await expect(edit.locator('.el-tree .el-checkbox.is-checked').first()).toBeVisible()
   await expectAccessible(page)
@@ -65,7 +65,7 @@ test('create and edit a role', async ({ page, api, tag, cleanup }) => {
   await edit.getByRole('button', { name: '提交' }).click()
   const ids: number[] = (await request).postDataJSON().menuIds
   expect(ids.sort((a, b) => a - b)).toEqual(CABINET_MENUS)
-  await expectToast(page, '修改角色成功')
+  await expectToast(page, '修改成功')
   expect(await menusOf(api, roleId)).toEqual(before)
   expect((await api.call('GET', `${PATH}/${roleId}`)).data).toMatchObject({
     remark: '只改备注',

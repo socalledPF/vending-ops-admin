@@ -1,19 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { ElCheckbox, ElImage, ElTag } from 'element-plus'
-import { useDict } from '@hotshoe/vue'
-import { fileUrl } from '@/utils/file'
+import { ElCheckbox, ElImage } from 'element-plus'
+import { HsDictTag } from '@hotshoe/element-plus'
+import { files } from '@/utils/file'
 import { REVIEW_STATUS, type Photo } from './schema'
 
 const props = defineProps<{ photo: Photo; selectable: boolean }>()
 const emit = defineEmits<{ view: [] }>()
 const selected = defineModel<boolean>('selected', { required: true })
-// 字典由查询表单加载，这里共用同一份缓存。
-const dict = useDict()
-const status = computed(() =>
-  dict.options(REVIEW_STATUS).find(({ value }) => value === props.photo.reviewStatus)
-)
-const tone = computed(() => (status.value?.tone === 'default' ? 'info' : status.value?.tone))
 </script>
 
 <template>
@@ -21,14 +14,14 @@ const tone = computed(() => (status.value?.tone === 'default' ? 'info' : status.
     <button type="button" class="photo-card__open" @click="emit('view')">
       <ElImage
         class="photo-card__image"
-        :src="fileUrl(props.photo.shelfImage)"
+        :src="files.url(props.photo.shelfImage)"
         :alt="`${props.photo.cabinetCode} 的陈列照片`"
         fit="cover"
         lazy
       />
       <span class="photo-card__head">
         <strong>{{ props.photo.cabinetCode }}</strong>
-        <ElTag v-if="status" :type="tone" size="small">{{ status.label }}</ElTag>
+        <HsDictTag :type="REVIEW_STATUS" :value="props.photo.reviewStatus" />
       </span>
       <span>满陈率 {{ props.photo.fillRate }}%</span>
       <span>置信度 {{ props.photo.confidence }}%</span>
