@@ -10,6 +10,7 @@ import { elementPlusAdapter } from '@hotshoe/element-plus'
 import { createHotshoe } from '@hotshoe/vue'
 import { useUserStore } from '@/stores/user'
 import { getToken } from '@/utils/auth'
+import { API_BASE } from '@/utils/file'
 
 // Several requests usually fail together when a session expires; ask once, and without holding
 // the failed requests until the user answers.
@@ -34,7 +35,7 @@ function onUnauthorized() {
 }
 
 export const request = createRequest({
-  baseURL: import.meta.env.VITE_API_BASE ?? '/dev-api',
+  baseURL: API_BASE,
   timeout: 10_000,
   adapter: ruoyiRequestAdapter({
     getToken,
