@@ -9,7 +9,11 @@ export const trackUploads =
   async (file, context) => {
     running.value++
     try {
-      return await upload(file, context)
+      return await upload(file, {
+        ...context,
+        // 进度只统计发出的字节，代理很快就收完了；后端返回结果前不能显示 100%。
+        onProgress: (percent) => context.onProgress(Math.min(percent, 99))
+      })
     } finally {
       running.value--
     }
