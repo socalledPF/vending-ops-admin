@@ -81,6 +81,7 @@ test('import a table, configure it and generate code', async ({ page, api, tag, 
   await rowOf(importer, table).locator('.el-checkbox').click()
   await importer.getByRole('button', { name: '导入', exact: true }).click()
   await expectToast(page, '导入成功')
+  await expect(importer).toBeHidden()
 
   await queryForm(page).getByLabel('表名称').fill(table)
   await search(page, PATH)
