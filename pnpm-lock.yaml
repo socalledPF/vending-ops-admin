@@ -9,23 +9,23 @@ importers:
   .:
     dependencies:
       '@hotshoe/adapter-ruoyi':
-        specifier: 0.1.1
-        version: 0.1.1(axios@1.23.0(debug@4.4.3))
+        specifier: 0.1.2
+        version: 0.1.2(axios@1.23.0(debug@4.4.3))
       '@hotshoe/core':
-        specifier: 0.1.1
-        version: 0.1.1
+        specifier: 0.1.2
+        version: 0.1.2
       '@hotshoe/element-plus':
-        specifier: 0.1.1
-        version: 0.1.1(element-plus@2.14.10(vue@3.5.48(typescript@5.9.2)))(vue@3.5.48(typescript@5.9.2))
+        specifier: 0.1.2
+        version: 0.1.2(element-plus@2.14.10(vue@3.5.48(typescript@5.9.2)))(vue@3.5.48(typescript@5.9.2))
       '@hotshoe/request':
-        specifier: 0.1.1
-        version: 0.1.1(axios@1.23.0(debug@4.4.3))
+        specifier: 0.1.2
+        version: 0.1.2(axios@1.23.0(debug@4.4.3))
       '@hotshoe/shared':
-        specifier: 0.1.1
-        version: 0.1.1
+        specifier: 0.1.2
+        version: 0.1.2
       '@hotshoe/vue':
-        specifier: 0.1.1
-        version: 0.1.1(vue@3.5.48(typescript@5.9.2))
+        specifier: 0.1.2
+        version: 0.1.2(vue@3.5.48(typescript@5.9.2))
       axios:
         specifier: ^1.7.0
         version: 1.23.0(debug@4.4.3)
@@ -95,41 +95,41 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@hotshoe/adapter-ruoyi@0.1.1':
-    resolution: {integrity: sha512-it7delqtmdfp+i2GwI6YG+trwASN9BZiCazdXw07Qrqo3cu/Goc6MS5zCDRMTOH2n5ETIPWYfcE1STRmDOk95Q==}
+  '@hotshoe/adapter-ruoyi@0.1.2':
+    resolution: {integrity: sha512-O83jo8ERzKEUa7Euy4fbRAMtHqgIySqfW+PljfS1Xd3DG9QFJeb5tAmxmZP+35Ap3M8p/MrMbxqEaeGp1Rl/GA==}
     engines: {node: '>=22.12'}
 
-  '@hotshoe/core@0.1.1':
-    resolution: {integrity: sha512-5BFQp+My1KjlLD7EB8r0ucQkuJ4qqJ3rrXxp8dpY6XU7B461yAys6v8s66uPbJeXG4032UhPVT6hG3CR5IPuUQ==}
+  '@hotshoe/core@0.1.2':
+    resolution: {integrity: sha512-rx3U5vauGeZUzhcrtuOhimn1VNSEwhgAe2dD3Uj51w2LCvbxi3jrHmrTeVgrhsUzn0Vg/VpwIneZ3sFp53NiJw==}
     engines: {node: '>=22.12'}
 
-  '@hotshoe/element-plus@0.1.1':
-    resolution: {integrity: sha512-/YwnE1ZDivI6MNUzJPe/ntIzwNhpXgCq9rjp9AI/scdHvUszeUX7xhsYlQ7gd8NS77mvdxG4hmqa68jYFznMXA==}
+  '@hotshoe/element-plus@0.1.2':
+    resolution: {integrity: sha512-CWNXJ1iwBK+AZ6mpiyAdK325vkbKNFqzHFON/2obWwWfA2JXEebdh/bgTDzQLtlsD8ob0KFj+balC/8wKtNvvw==}
     engines: {node: '>=22.12'}
     peerDependencies:
       element-plus: ^2.9.0
       vue: ^3.5.0
 
-  '@hotshoe/request@0.1.1':
-    resolution: {integrity: sha512-cJBCM6uShsWQhxXcV3G4US8GlLHp2IeztIEkn9rORe41FliGosOxxUH9A2eBCPQzzzdw8ebiYq4bavAUGGxyhA==}
+  '@hotshoe/request@0.1.2':
+    resolution: {integrity: sha512-id2oyvxhaQR8SbUajVx8hDEJe2mldp1d9TNynmJnDqRcQJUrxF4bHY3nFDeL5p1WlTCjeQVObKb1ZhbKALYi2Q==}
     engines: {node: '>=22.12'}
     peerDependencies:
       axios: ^1.6.0
 
-  '@hotshoe/shared@0.1.1':
-    resolution: {integrity: sha512-JFappndwKx9wmxTY/B3T2OD5dxMgIZKvj5+bcF6u6C7i0hR1Zk3W85waDWTkkA9xtUesXAdOUPiCS5jNnmxvYQ==}
+  '@hotshoe/shared@0.1.2':
+    resolution: {integrity: sha512-IKPvP7jv9nk1XsvwDnDAaWBekG/CYtRr5lUlkioI+AFlyFft4o0DfmyWe1s/4xnjsGKXagg1GVFUbNIH2VkQAA==}
     engines: {node: '>=22.12'}
 
-  '@hotshoe/theme@0.1.1':
-    resolution: {integrity: sha512-mrk6Ym8E/YXkt50wk8hNhD5fwu7sNIWPZVcbl9+IOe4+ObQe8Dj+jX9tOCkHE3IqSOo4CMI7gqfG2SCB2r0z9A==}
+  '@hotshoe/theme@0.1.2':
+    resolution: {integrity: sha512-L2O8sDKZYwNdtAgvCpHxt6fGrl8LRWvdHybA7B00tS7NYVYMkGD9l34mWvdoPY8dGm8Qqn9H9xOmCGBsxFbpsA==}
     engines: {node: '>=22.12'}
 
-  '@hotshoe/utils@0.1.1':
-    resolution: {integrity: sha512-BG9LAdSgVVexdA3QohybnAQXFuhYB1kjGBiU1dRTLkuufmOz+enJ1S8SlPZ9C1uBtepnhNIRui5QogPzlNvYmQ==}
+  '@hotshoe/utils@0.1.2':
+    resolution: {integrity: sha512-GWW/shYV5Knk1B4ckCyUpsbJJ/mDMC8JCFIEpdMobkrDhxolwpiAaVVaNL+9h4Fhlby7izZunPY0UzvX7U+3Vg==}
     engines: {node: '>=22.12'}
 
-  '@hotshoe/vue@0.1.1':
-    resolution: {integrity: sha512-Sp9F7xVp0+x2Q7qF4gHGJg798DxhiGKooDwYK1wSVQzvjRNY/PV9iGHcwN2E6UrJeLriKG5B8PB6NkKV3S9J+A==}
+  '@hotshoe/vue@0.1.2':
+    resolution: {integrity: sha512-Px4v1ZPhXDWtRlmwoNnsvbhOIkMmhospQSwKAfTkxbtJeuqtwpRNmiKxTLZZUD50I5PfkcpVJcjpSh/Ewu2COQ==}
     engines: {node: '>=22.12'}
     peerDependencies:
       vue: ^3.5.0
@@ -804,45 +804,45 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@hotshoe/adapter-ruoyi@0.1.1(axios@1.23.0(debug@4.4.3))':
+  '@hotshoe/adapter-ruoyi@0.1.2(axios@1.23.0(debug@4.4.3))':
     dependencies:
-      '@hotshoe/request': 0.1.1(axios@1.23.0(debug@4.4.3))
-      '@hotshoe/shared': 0.1.1
+      '@hotshoe/request': 0.1.2(axios@1.23.0(debug@4.4.3))
+      '@hotshoe/shared': 0.1.2
     transitivePeerDependencies:
       - axios
 
-  '@hotshoe/core@0.1.1':
+  '@hotshoe/core@0.1.2':
     dependencies:
-      '@hotshoe/shared': 0.1.1
-      '@hotshoe/utils': 0.1.1
+      '@hotshoe/shared': 0.1.2
+      '@hotshoe/utils': 0.1.2
 
-  '@hotshoe/element-plus@0.1.1(element-plus@2.14.10(vue@3.5.48(typescript@5.9.2)))(vue@3.5.48(typescript@5.9.2))':
+  '@hotshoe/element-plus@0.1.2(element-plus@2.14.10(vue@3.5.48(typescript@5.9.2)))(vue@3.5.48(typescript@5.9.2))':
     dependencies:
-      '@hotshoe/core': 0.1.1
-      '@hotshoe/shared': 0.1.1
-      '@hotshoe/theme': 0.1.1
-      '@hotshoe/vue': 0.1.1(vue@3.5.48(typescript@5.9.2))
+      '@hotshoe/core': 0.1.2
+      '@hotshoe/shared': 0.1.2
+      '@hotshoe/theme': 0.1.2
+      '@hotshoe/vue': 0.1.2(vue@3.5.48(typescript@5.9.2))
       element-plus: 2.14.10(vue@3.5.48(typescript@5.9.2))
       vue: 3.5.48(typescript@5.9.2)
 
-  '@hotshoe/request@0.1.1(axios@1.23.0(debug@4.4.3))':
+  '@hotshoe/request@0.1.2(axios@1.23.0(debug@4.4.3))':
     dependencies:
-      '@hotshoe/shared': 0.1.1
-      '@hotshoe/utils': 0.1.1
+      '@hotshoe/shared': 0.1.2
+      '@hotshoe/utils': 0.1.2
       axios: 1.23.0(debug@4.4.3)
 
-  '@hotshoe/shared@0.1.1': {}
+  '@hotshoe/shared@0.1.2': {}
 
-  '@hotshoe/theme@0.1.1': {}
+  '@hotshoe/theme@0.1.2': {}
 
-  '@hotshoe/utils@0.1.1': {}
+  '@hotshoe/utils@0.1.2': {}
 
-  '@hotshoe/vue@0.1.1(vue@3.5.48(typescript@5.9.2))':
+  '@hotshoe/vue@0.1.2(vue@3.5.48(typescript@5.9.2))':
     dependencies:
-      '@hotshoe/core': 0.1.1
-      '@hotshoe/shared': 0.1.1
-      '@hotshoe/theme': 0.1.1
-      '@hotshoe/utils': 0.1.1
+      '@hotshoe/core': 0.1.2
+      '@hotshoe/shared': 0.1.2
+      '@hotshoe/theme': 0.1.2
+      '@hotshoe/utils': 0.1.2
       vue: 3.5.48(typescript@5.9.2)
 
   '@jridgewell/sourcemap-codec@1.6.0': {}
