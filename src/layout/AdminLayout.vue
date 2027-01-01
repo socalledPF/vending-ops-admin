@@ -41,7 +41,7 @@ async function onCommand(command: string) {
           </template>
         </ElDropdown>
       </ElHeader>
-      <ElMain>
+      <ElMain class="layout__main">
         <RouterView :key="$route.path" />
       </ElMain>
     </ElContainer>
@@ -82,6 +82,12 @@ async function onCommand(command: string) {
   justify-content: space-between;
   background: #ffffff;
   border-bottom: 1px solid #e5e7eb;
+}
+
+/* 整个页面一起滚动；ElMain 自带的 overflow 会让页面里的吸底、吸顶失效。 */
+.layout__main {
+  min-width: 0;
+  overflow: visible;
 }
 
 .layout__title {
