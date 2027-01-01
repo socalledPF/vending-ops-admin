@@ -2,6 +2,7 @@ import type { FieldOption } from '@hotshoe/shared'
 import type { CrudApi } from '@hotshoe/vue'
 import { ruoyiExport, ruoyiImport, ruoyiImportTemplate } from '@hotshoe/adapter-ruoyi'
 import { request } from '@/hotshoe'
+import { masked } from '@/utils/masked'
 import { toTreeOptions, type TreeNode } from '@/utils/tree'
 import type { User } from './schema'
 
@@ -35,17 +36,19 @@ const wholeResponse = {
 export const userApi = {
   list: (params, { signal }) => request.get('/system/user/list', { params, signal }),
   // 保存时后端会先清空用户的角色和岗位再写入，所以编辑必须带上现有的。
-  detail: async ({ userId }) => {
+  detail: masked(async ({ userId }) => {
     const { data, postIds, roleIds } = await request.get<{
       data: User
       postIds: number[]
       roleIds: number[]
     }>(`/system/user/${userId}`, wholeResponse)
     return { ...data, postIds, roleIds }
-  },
+  }),
   create: (payload) => request.post('/system/user', payload),
   update: (payload) => request.put('/system/user', payload),
-  remove: (rows) => request.delete(`/system/user/${rows.map((row) => row.userId).join(',')}`),
+  remove: masked((rows) =>
+    request.delete(`/system/user/${rows.map((row) => row.userId).join(',')}`)
+  ),
   export: ruoyiExport(request, '/system/user/export', {
     fileName: '用户.xlsx'
   }),
@@ -59,8 +62,9 @@ export const changeUserStatus = (userId: number, status: unknown) =>
 export const resetPassword = (userId: number, password: string) =>
   request.put('/system/user/resetPwd', { userId, password })
 
-export const loadUserRoles = (userId: number) =>
+export const loadUserRoles = masked((userId: number) =>
   request.get<{ roles: Role[] }>(`/system/user/authRole/${userId}`).then(({ roles }) => roles)
+)
 
 export const saveUserRoles = (userId: number, roleIds: number[]) =>
   request.put('/system/user/authRole', undefined, {
