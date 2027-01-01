@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 临时启动整套后端（数据库、缓存、应用），测完随机器一起销毁，不接触任何线上环境。
+  e2e:
+    # 推送已经跑过的不再为合并请求重复跑。
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      API_TARGET: http://127.0.0.1:8080
+      E2E_SERVER_DIR: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: socalledPF/vending-ops-server
+          path: server
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.18.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: scripts/init-env.sh
+        working-directory: server
+      - run: docker compose up -d --build --wait --wait-timeout 300
+        working-directory: server
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - if: failure()
+        run: docker compose ps -a && docker compose logs --tail 100 app
+        working-directory: server
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
