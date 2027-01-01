@@ -21,8 +21,6 @@ export default defineConfig(({ mode }) => {
           // Reuse connections: a new one costs several round trips, seconds on a distant backend.
           agent: new Agent({ keepAlive: true, timeout: 60_000 }),
           changeOrigin: true,
-          // Accept the self-signed certificate of a development server.
-          secure: false,
           rewrite: (path) => path.replace(/^\/dev-api/, '')
         }
       }
