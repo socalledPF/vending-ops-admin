@@ -27,7 +27,10 @@ test('pages without permission are neither listed nor reachable', async ({ page 
   await page.goto('/')
   const menu = page.getByRole('navigation', { name: '主菜单' })
   await expect(menu.getByText('售货柜管理')).toBeAttached()
-  await expect(menu.getByText(/识别参数|巡检员/)).toHaveCount(0)
-  await page.goto('/vending/recognition')
-  await expect(page.getByText('404 · 页面不存在')).toBeVisible()
+  await expect(menu.getByText('陈列照片审核')).toBeAttached()
+  await expect(menu.getByText(/识别参数|巡检员|系统|日志/)).toHaveCount(0)
+  for (const path of ['/vending/recognition', '/system/user', '/monitor/druid']) {
+    await page.goto(path)
+    await expect(page.getByText('404 · 页面不存在')).toBeVisible()
+  }
 })
