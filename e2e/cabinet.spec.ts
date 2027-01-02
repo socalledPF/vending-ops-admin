@@ -105,6 +105,8 @@ test('edit, view and delete a cabinet', async ({ page, api, tag, cleanup }) => {
   await row.getByRole('button', { name: '查看' }).click()
   const details = await dialogOf(page, '售货柜详情')
   for (const text of ['常温柜', '东区', '2035-06-30']) await expect(details).toContainText(text)
+  await expect(details.getByRole('cell', { name: '柜机类型', exact: true })).toBeVisible()
+  await expect(details.locator('[data-prop="cabinetType"] .el-tag')).toHaveText('常温柜')
   await page.keyboard.press('Escape')
   await expect(details).toBeHidden()
 

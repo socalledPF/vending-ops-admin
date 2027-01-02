@@ -1,14 +1,14 @@
 minimumReleaseAgeExclude:
-  - '@hotshoe/adapter-ruoyi@0.2.1'
-  - '@hotshoe/charts@0.2.1'
-  - '@hotshoe/charts-core@0.2.1'
-  - '@hotshoe/core@0.2.1'
-  - '@hotshoe/element-plus@0.2.1'
-  - '@hotshoe/request@0.2.1'
-  - '@hotshoe/shared@0.2.1'
-  - '@hotshoe/theme@0.2.1'
-  - '@hotshoe/utils@0.2.1'
-  - '@hotshoe/vue@0.2.1'
+  - '@hotshoe/adapter-ruoyi@0.2.2'
+  - '@hotshoe/charts@0.2.2'
+  - '@hotshoe/charts-core@0.2.2'
+  - '@hotshoe/core@0.2.2'
+  - '@hotshoe/element-plus@0.2.2'
+  - '@hotshoe/request@0.2.2'
+  - '@hotshoe/shared@0.2.2'
+  - '@hotshoe/theme@0.2.2'
+  - '@hotshoe/utils@0.2.2'
+  - '@hotshoe/vue@0.2.2'
 # swagger-ui-dist 依赖的统计脚本，不需要运行。
 allowBuilds:
   '@scarf/scarf': false
