@@ -23,11 +23,6 @@ body {
   font-size: 14px;
 }
 
-/* 关掉表格工具后，hotshoe 0.2 的工具栏按钮会多出 Element Plus 自带的外边距。 */
-.hs-pro-table__toolbar .el-button + .el-button {
-  margin-left: 0;
-}
-
 .page-stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

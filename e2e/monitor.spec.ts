@@ -24,6 +24,7 @@ test('operation log', async ({ page, api, tag, cleanup }) => {
   await page.locator('tbody tr').first().getByRole('button', { name: '查看' }).click()
   const detail = await dialogOf(page, '操作日志详情')
   for (const text of ['新增', '/system/post', 'POST']) await expect(detail).toContainText(text)
+  await expect(detail.locator('[data-prop="costTime"]')).toHaveText(/\d+ 毫秒$/)
   await expectAccessible(page)
   await page.keyboard.press('Escape')
   await expect(detail).toBeHidden()

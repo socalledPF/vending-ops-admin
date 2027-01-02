@@ -19,8 +19,7 @@ const metrics = defineMetrics({
   memory: { label: '已用内存', unit: 'MB', precision: 2, compact: false },
   hitRate: { label: '命中率', format: 'percent' },
   clients: { label: '连接的客户端', compact: false },
-  // 缩写时会跟着最大的一条用“万”，几百次就成了“0万次”。
-  calls: { label: '执行次数', unit: '次', compact: false }
+  calls: { label: '执行次数', unit: '次' }
 })
 
 const stats = useChartData({

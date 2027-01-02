@@ -26,6 +26,8 @@ interface OperLog {
   costTime: number
 }
 
+const milliseconds = (value: unknown) => `${value ?? '-'} 毫秒`
+
 const schema = defineSchema<OperLog>([
   { prop: 'title', label: '操作模块', query: true },
   {
@@ -57,9 +59,9 @@ const schema = defineSchema<OperLog>([
   },
   {
     prop: 'costTime',
-    // 单位写在标题里：hotshoe 0.2 内置的查看弹窗不理会 `detail.format`。
-    label: '耗时（毫秒）',
-    table: { width: 150, sortable: true }
+    label: '耗时',
+    table: { format: milliseconds, width: 120, sortable: true },
+    detail: { format: milliseconds }
   },
   { prop: 'requestMethod', label: '请求方式', table: false },
   { prop: 'operUrl', label: '请求地址', table: false },
